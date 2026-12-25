@@ -45,7 +45,7 @@ gh repo create stevens-kitchen --private --source=. --push
    - `NEXT_PUBLIC_APP_NAME` = Name der App (Standard „Stevens Kitchen“)
    - optional `ANTHROPIC_API_KEY` (siehe unten)
 3. **Deploy**. Ihr erhaltet eine Adresse wie `stevens-kitchen.vercel.app`, eine eigene Domain braucht es nicht.
-4. Ein Cron-Job (`vercel.json`) ruft alle 3 Tage `/api/keepalive` auf, damit Supabase Free nicht nach 7 Tagen ohne Nutzung pausiert. Er läuft auf den Servern von Vercel, nicht auf euren Handys.
+4. Ein Cron-Job (`vercel.json`, täglich) und eine GitHub Action (alle 2 Tage) rufen `/api/keepalive` auf (echter Schreib- und Lesezugriff), damit Supabase Free nicht nach 7 Tagen ohne Nutzung pausiert. Er läuft auf den Servern von Vercel, nicht auf euren Handys.
 
 ### 4. iPhone
 - In **Safari** die Vercel-Adresse öffnen → Teilen → **Zum Home-Bildschirm**. Die App startet danach im Vollbild mit eigenem Icon.
